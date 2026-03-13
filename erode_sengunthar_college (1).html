@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erode Sengunthar Engineering College</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   ROOT
+═══════════════════════════════════════ */
+:root{
+  --blue:     #1a3a6e;
+  --blue-mid: #2556a0;
+  --blue-lt:  #3b7dd8;
+  --gold:     #b8892a;
+  --gold-lt:  #d4a93e;
+  --gold-pale:#fef5de;
+  --white:    #ffffff;
+  --off:      #f7f8fc;
+  --light:    #eef1f8;
+  --text:     #1a2540;
+  --sub:      #4a5578;
+  --border:   #dde3f0;
+  --card:     #ffffff;
+  --shadow:   0 4px 24px rgba(26,58,110,0.10);
+  --shadow-h: 0 16px 56px rgba(26,58,110,0.18);
+  --radius:   14px;
+  --radius-lg:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--off);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+
+/* ═══════════════════════════════════════
+   PAGE SYSTEM  (SPA routing)
+═══════════════════════════════════════ */
+.pg{display:none;min-height:100vh}
+.pg.active{display:block}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 20px rgba(26,58,110,0.07);
+  transition:background .3s;
+}
+.nav-brand{display:flex;align-items:center;gap:11px;cursor:pointer}
+.nav-icon{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:900;color:#fff;
+}
+.nav-title{font-family:'Cormorant Garamond',serif;font-size:.88rem;font-weight:700;color:var(--blue);line-height:1.3;max-width:210px}
+.nav-title small{display:block;font-family:'Outfit',sans-serif;font-size:.58rem;font-weight:400;color:var(--sub);letter-spacing:.1em;text-transform:uppercase}
+.nav-links{display:flex;gap:2rem}
+.nav-links button{
+  background:none;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--sub);position:relative;padding-bottom:3px;transition:color .25s;
+}
+.nav-links button::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links button:hover,.nav-links button.active{color:var(--blue)}
+.nav-links button:hover::after,.nav-links button.active::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--blue);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{
+  display:none;position:fixed;top:68px;left:0;right:0;
+  background:rgba(255,255,255,.98);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);z-index:850;
+  padding:18px 5% 26px;flex-direction:column;gap:4px;
+  animation:slideDown .3s ease;
+}
+.mob-menu.open{display:flex}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.mob-menu button{
+  display:block;padding:13px 0;font-size:.9rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--sub);background:none;border:none;
+  border-bottom:1px solid var(--border);cursor:pointer;text-align:left;transition:color .2s,padding-left .2s;
+}
+.mob-menu button:hover{color:var(--blue);padding-left:8px}
+
+/* ═══════════════════════════════════════
+   COMMONS
+═══════════════════════════════════════ */
+.container{max-width:1200px;margin:0 auto;padding:0 5%}
+.sec-wrap{padding:96px 5%}
+.sec-tag{
+  display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);background:rgba(184,137,42,.1);border:1px solid rgba(184,137,42,.28);
+  padding:5px 16px;border-radius:40px;margin-bottom:14px;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.15;
+  color:var(--blue);margin-bottom:12px;
+}
+.sec-title .accent{color:var(--gold)}
+.sec-line{width:48px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-lt));border-radius:2px;margin-bottom:18px}
+.sec-desc{font-size:1rem;line-height:1.8;color:var(--sub);max-width:580px;margin-bottom:52px}
+
+/* Buttons */
+.btn-primary{
+  display:inline-block;background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+  color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 32px;border-radius:50px;border:none;cursor:pointer;
+  box-shadow:0 6px 24px rgba(26,58,110,.3);transition:transform .25s,box-shadow .25s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(26,58,110,.4)}
+.btn-gold{
+  display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+  color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 32px;border-radius:50px;border:none;cursor:pointer;
+  box-shadow:0 6px 24px rgba(184,137,42,.35);transition:transform .25s,box-shadow .25s;
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(184,137,42,.5)}
+.btn-outline{
+  display:inline-block;border:2px solid var(--blue);color:var(--blue);
+  font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:13px 30px;border-radius:50px;background:none;cursor:pointer;
+  transition:all .25s;
+}
+.btn-outline:hover{background:var(--blue);color:#fff;transform:translateY(-3px)}
+
+/* Cards */
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:36px 30px;box-shadow:var(--shadow);
+  transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-lt));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;
+}
+.card:hover::before{transform:scaleX(1)}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow-h);border-color:rgba(184,137,42,.35)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--off)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--gold));border-radius:3px}
+
+/* Back button (sub-pages) */
+.back-bar{
+  padding:90px 5% 0;display:flex;align-items:center;gap:12px;
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:none;border:none;cursor:pointer;
+  font-size:.82rem;font-weight:600;color:var(--sub);
+  letter-spacing:.06em;text-transform:uppercase;
+  transition:color .2s,gap .2s;padding:0;
+}
+.back-btn:hover{color:var(--blue);gap:14px}
+.back-btn .arrow{font-size:1.1rem}
+
+/* Page hero (sub-pages) */
+.pg-hero{
+  padding:40px 5% 64px;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 60%,#1e4d9e 100%);
+  position:relative;overflow:hidden;
+}
+.pg-hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,.06)'/%3E%3C/svg%3E") repeat;
+}
+.pg-hero-tag{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:12px}
+.pg-hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:14px}
+.pg-hero-title span{background:linear-gradient(135deg,var(--gold),var(--gold-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pg-hero-desc{font-size:1.05rem;color:rgba(255,255,255,.65);max-width:580px;line-height:1.8}
+
+/* ═══════════════════════════════════════
+   ██ HOME PAGE
+═══════════════════════════════════════ */
+
+/* VIDEO HERO */
+.video-hero{
+  position:relative;height:100vh;min-height:560px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;text-align:center;
+  background: url("path/to/your-background.jpg") center/cover no-repeat;
+}
+.video-wrap{
+  position:absolute;inset:0;z-index:0;
+}
+.video-wrap video{
+  width:100%;height:100%;object-fit:cover;
+}
+/* Overlay */
+.video-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,
+    rgba(15,30,70,.72) 0%,
+    rgba(10,22,55,.60) 50%,
+    rgba(15,30,70,.85) 100%);
+}
+/* Animated shimmer line */
+.shimmer-line{
+  position:absolute;top:0;left:-100%;right:auto;
+  width:60%;height:100%;z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);
+  animation:shimmer 8s linear infinite;
+  pointer-events:none;
+}
+@keyframes shimmer{0%{left:-60%}100%{left:160%}}
+
+.hero-content{
+  position:relative;z-index:3;
+  max-width:880px;padding:0 5%;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);color:rgba(255,255,255,.9);
+  font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  padding:7px 20px;border-radius:40px;margin-bottom:28px;
+  animation:fadeUp .8s .2s both;
+}
+.hero-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold-lt);display:block;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,6.5vw,5.2rem);font-weight:900;
+  line-height:1.05;color:#fff;letter-spacing:-.01em;
+  margin-bottom:14px;animation:fadeUp .9s .35s both;
+}
+.hero-h1 .gold-grad{
+  background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-tagline{
+  font-size:1rem;color:rgba(255,255,255,.6);letter-spacing:.16em;text-transform:uppercase;
+  margin-bottom:40px;animation:fadeUp .9s .5s both;
+}
+.hero-divider{
+  width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 48px;animation:fadeUp .9s .6s both;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:clamp(1.5rem,5vw,4rem);
+  flex-wrap:wrap;margin-bottom:52px;animation:fadeUp .9s .72s both;
+}
+.stat-box{text-align:center}
+.stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;color:var(--gold-lt);line-height:1;
+}
+.stat-l{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:6px}
+.hero-btns{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .9s .88s both;
+}
+.hero-btns .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-lt));box-shadow:0 6px 28px rgba(184,137,42,.45)}
+.hero-btns .btn-primary:hover{box-shadow:0 14px 44px rgba(184,137,42,.6)}
+.hero-btns .btn-outline{border-color:rgba(255,255,255,.6);color:#fff}
+.hero-btns .btn-outline:hover{background:rgba(255,255,255,.15);border-color:#fff;color:#fff;transform:translateY(-3px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+
+/* HOME QUICK PREVIEW CARDS */
+.home-previews{
+  padding:88px 5%;
+  background:var(--white);
+}
+.preview-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  max-width:1200px;margin:0 auto;
+}
+.prev-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:36px 28px;box-shadow:var(--shadow);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.prev-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(26,58,110,.04),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.prev-card:hover::after{opacity:1}
+.prev-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-h);border-color:rgba(184,137,42,.4)}
+.prev-icon{
+  width:56px;height:56px;border-radius:14px;margin-bottom:20px;
+  background:linear-gradient(135deg,rgba(26,58,110,.08),rgba(26,58,110,.02));
+  border:1px solid rgba(26,58,110,.1);
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+}
+.prev-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--blue);margin-bottom:10px}
+.prev-desc{font-size:.88rem;line-height:1.7;color:var(--sub);margin-bottom:22px}
+.prev-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);transition:gap .25s;border:none;background:none;cursor:pointer;padding:0;
+}
+.prev-card:hover .prev-link{gap:12px}
+
+/* ─── NOTICE TICKER ─── */
+.ticker-bar{
+  background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+  color:#fff;overflow:hidden;
+  display:flex;align-items:center;
+  height:42px;
+}
+.ticker-label{
+  flex-shrink:0;padding:0 20px;background:var(--gold);height:100%;
+  display:flex;align-items:center;font-size:.72rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+}
+.ticker-track{overflow:hidden;flex:1}
+.ticker-inner{
+  display:flex;gap:80px;white-space:nowrap;
+  animation:ticker 28s linear infinite;
+  font-size:.8rem;opacity:.9;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════
+   ██ INTRODUCTION PAGE
+═══════════════════════════════════════ */
+.intro-body{padding:64px 5% 80px;background:var(--off)}
+.intro-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1200px;margin:0 auto 56px}
+.intro-panel{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow)}
+.intro-panel .icon-wrap{font-size:2rem;margin-bottom:16px}
+.intro-panel h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--blue);margin-bottom:14px}
+.intro-panel p{font-size:.93rem;line-height:1.85;color:var(--sub)}
+.intro-panel p+p{margin-top:12px}
+.intro-full{max-width:1200px;margin:0 auto}
+.history-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:48px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center;
+}
+.history-num{
+  font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:900;
+  color:rgba(26,58,110,.07);line-height:1;text-align:center;
+}
+.history-num span{display:block;font-size:1rem;color:var(--gold);font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:-10px}
+.history-text h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--blue);margin-bottom:16px}
+.history-text p{font-size:.93rem;line-height:1.85;color:var(--sub)}
+.history-text p+p{margin-top:12px}
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.badge{
+  background:var(--light);border:1px solid var(--border);
+  border-radius:8px;padding:10px 18px;
+  font-size:.75rem;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+}
+.badge span{font-size:1.1rem}
+
+/* ═══════════════════════════════════════
+   ██ DEPARTMENTS PAGE
+═══════════════════════════════════════ */
+.dept-body{padding:64px 5% 80px;background:var(--off)}
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1200px;margin:0 auto}
+.dept-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:34px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.dept-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;transition:opacity .3s;opacity:.5}
+.dept-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-h);border-color:rgba(184,137,42,.4)}
+.dept-card:hover::before{opacity:1}
+.dept-card.c1::before{background:linear-gradient(90deg,#1a3a6e,#3b7dd8)}
+.dept-card.c2::before{background:linear-gradient(90deg,#c0392b,#e74c3c)}
+.dept-card.c3::before{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.dept-card.c4::before{background:linear-gradient(90deg,#059669,#10b981)}
+.dept-card.c5::before{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.dept-num{
+  position:absolute;top:16px;right:20px;font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:900;color:rgba(26,58,110,.07);line-height:1;
+}
+.dept-icon{font-size:2.4rem;margin-bottom:14px}
+.dept-abbr{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.dept-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:10px;line-height:1.3}
+.dept-desc{font-size:.85rem;line-height:1.72;color:var(--sub);margin-bottom:18px}
+.dept-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.dept-tag{font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);background:var(--light);border:1px solid var(--border);padding:4px 11px;border-radius:20px}
+.dept-link{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:none;background:none;cursor:pointer;padding:0;transition:gap .25s}
+.dept-card:hover .dept-link{gap:11px}
+
+/* ═══════════════════════════════════════
+   ██ PROGRAMS PAGE
+═══════════════════════════════════════ */
+.prog-body{padding:64px 5% 80px;background:var(--off)}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1200px;margin:0 auto 64px}
+.prog-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:40px 32px;box-shadow:var(--shadow);text-align:center;
+  transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden;
+}
+.prog-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-h);border-color:rgba(184,137,42,.4)}
+.prog-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-lt));
+  transform:scaleX(0);transform-origin:center;transition:transform .4s;
+}
+.prog-card:hover::after{transform:scaleX(1)}
+.prog-badge{
+  display:inline-block;margin-bottom:22px;
+  background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+  color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:900;
+  padding:14px 22px;border-radius:14px;letter-spacing:-.01em;
+  box-shadow:0 6px 20px rgba(26,58,110,.25);
+}
+.prog-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--blue);margin-bottom:14px}
+.prog-desc{font-size:.87rem;line-height:1.75;color:var(--sub);margin-bottom:22px}
+.prog-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
+.prog-tag{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:rgba(184,137,42,.08);border:1px solid rgba(184,137,42,.22);padding:4px 12px;border-radius:20px}
+.course-section{max-width:1200px;margin:0 auto}
+.course-section h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--blue);margin-bottom:24px}
+.course-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.course-table th{background:linear-gradient(135deg,var(--blue),var(--blue-mid));color:#fff;padding:14px 20px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:left}
+.course-table td{padding:14px 20px;font-size:.88rem;color:var(--text);border-bottom:1px solid var(--border)}
+.course-table tr:last-child td{border-bottom:none}
+.course-table tr:hover td{background:var(--off)}
+
+/* ═══════════════════════════════════════
+   ██ CONTACT PAGE
+═══════════════════════════════════════ */
+.contact-body{padding:64px 5% 80px;background:var(--off)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1200px;margin:0 auto}
+.contact-info{display:flex;flex-direction:column;gap:22px}
+.cinfo-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:18px}
+.cinfo-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(26,58,110,.1),rgba(26,58,110,.04));border:1px solid rgba(26,58,110,.12);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.cinfo-content h4{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--blue);margin-bottom:6px}
+.cinfo-content p{font-size:.87rem;line-height:1.7;color:var(--sub)}
+.map-box{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+.map-box iframe{width:100%;height:320px;border:none;display:block}
+.form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow);margin-top:32px;max-width:1200px;margin:32px auto 0}
+.form-card h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--blue);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.78rem;font-weight:600;color:var(--sub);letter-spacing:.06em;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{
+  padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;
+  font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--text);
+  background:var(--off);outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--blue-lt);box-shadow:0 0 0 3px rgba(59,125,216,.12);
+}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-full{grid-column:1/-1}
+.form-submit{text-align:right;margin-top:8px}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  background:linear-gradient(135deg,var(--blue) 0%,#0e2040 100%);
+  color:#fff;padding:64px 5% 28px;
+}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.f-brand .fl{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.f-icon{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:900;color:var(--blue);flex-shrink:0}
+.f-name{font-family:'Cormorant Garamond',serif;font-size:.9rem;font-weight:700;color:var(--gold-lt);line-height:1.3}
+.f-name small{display:block;font-family:'Outfit',sans-serif;font-size:.58rem;font-weight:400;color:rgba(255,255,255,.4);letter-spacing:.12em;text-transform:uppercase}
+.f-desc{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.4);margin-bottom:18px}
+.f-loc{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.6}
+footer h4{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-col li{margin-bottom:10px}
+.footer-col button{background:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.85rem;color:rgba(255,255,255,.45);display:block;transition:color .2s,padding-left .2s;padding:0;text-align:left}
+.footer-col button:hover{color:var(--gold-lt);padding-left:6px}
+.f-bottom{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08)}
+.f-bottom p{font-size:.78rem;color:rgba(255,255,255,.3)}
+.f-bottom strong{color:rgba(184,137,42,.7)}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-title{max-width:150px}
+  .preview-grid{grid-template-columns:1fr 1fr}
+  .dept-grid{grid-template-columns:1fr 1fr}
+  .prog-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .intro-layout{grid-template-columns:1fr}
+  .history-card{grid-template-columns:1fr}
+  .history-num{font-size:4rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .f-brand{grid-column:1/-1}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  nav{height:62px;padding:0 4%}
+  .mob-menu{top:62px}
+  .nav-title{display:none}
+  .sec-wrap{padding:68px 4%}
+  .intro-body,.dept-body,.prog-body,.contact-body{padding:52px 4% 68px}
+  .preview-grid{grid-template-columns:1fr}
+  .dept-grid{grid-template-columns:1fr}
+  .prog-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.8rem}
+  .hero-btns{flex-direction:column;align-items:center}
+  .btn-primary,.btn-outline,.btn-gold{width:100%;max-width:280px;text-align:center}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .f-brand{grid-column:auto}
+  .f-bottom{flex-direction:column;text-align:center;gap:6px}
+  .form-submit{text-align:center}
+  .form-submit .btn-primary{width:100%;max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <div class="nav-brand" onclick="showPage('home')">
+    <div class="nav-icon">ES</div>
+    <div class="nav-title">
+      Erode Sengunthar Engineering College
+      <small>Est. 1998 · Erode, Tamil Nadu</small>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><button onclick="showPage('home')"         class="active" id="nl-home">Home</button></li>
+    <li><button onclick="showPage('introduction')" id="nl-introduction">Introduction</button></li>
+    <li><button onclick="showPage('departments')"  id="nl-departments">Departments</button></li>
+    <li><button onclick="showPage('programs')"     id="nl-programs">Programs</button></li>
+    <li><button onclick="showPage('contact')"      id="nl-contact">Contact</button></li>
+  </ul>
+  <button class="hamburger" id="ham" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mob-menu" id="mobMenu">
+  <button onclick="showPage('home');closeMob()">Home</button>
+  <button onclick="showPage('introduction');closeMob()">Introduction</button>
+  <button onclick="showPage('departments');closeMob()">Departments</button>
+  <button onclick="showPage('programs');closeMob()">Programs</button>
+  <button onclick="showPage('contact');closeMob()">Contact</button>
+</div>
+
+<!-- ╔══════════════════════════════════════╗
+     ║         PAGE : HOME                 ║
+     ╚══════════════════════════════════════╝ -->
+<div class="pg active" id="page-home">
+
+  <!-- VIDEO HERO -->
+  <div class="video-hero">
+    <div class="video-wrap"></div>
+    <div class="video-overlay"></div>
+    <div class="shimmer-line"></div>
+
+    <div class="hero-content">
+      <div class="hero-pill">Autonomous Institution · AICTE Approved · NAAC Accredited</div>
+      <h1 class="hero-h1">
+        Erode Sengunthar<br>
+        <span class="gold-grad">Engineering College</span>
+      </h1>
+      <p class="hero-tagline">Empowering Minds · Engineering Excellence · Shaping Tomorrow</p>
+      <div class="hero-divider"></div>
+      <div class="hero-stats">
+        <div class="stat-box"><div class="stat-n">25+</div><div class="stat-l">Years of Excellence</div></div>
+        <div class="stat-box"><div class="stat-n">5000+</div><div class="stat-l">Students</div></div>
+        <div class="stat-box"><div class="stat-n">200+</div><div class="stat-l">Expert Faculty</div></div>
+        <div class="stat-box"><div class="stat-n">95%</div><div class="stat-l">Placement Rate</div></div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('introduction')">Explore College</button>
+        <button class="btn-outline" onclick="showPage('contact')">Contact Us</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-label">📢 News</div>
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        <span>🎓 Admissions Open 2025-26 — Apply Now &nbsp;|&nbsp;</span>
+        <span>🏆 ESEC ranked Top Engineering College in Tamil Nadu &nbsp;|&nbsp;</span>
+        <span>📅 Technical Symposium "INNOTECH 2025" — Nov 14 &nbsp;|&nbsp;</span>
+        <span>🔬 New Research Lab inaugurated by the Principal &nbsp;|&nbsp;</span>
+        <span>💼 Campus Placement Drive — TCS, Infosys, Wipro recruiting &nbsp;|&nbsp;</span>
+        <span>🎓 Admissions Open 2025-26 — Apply Now &nbsp;|&nbsp;</span>
+        <span>🏆 ESEC ranked Top Engineering College in Tamil Nadu &nbsp;|&nbsp;</span>
+        <span>📅 Technical Symposium "INNOTECH 2025" — Nov 14 &nbsp;|&nbsp;</span>
+        <span>🔬 New Research Lab inaugurated by the Principal &nbsp;|&nbsp;</span>
+        <span>💼 Campus Placement Drive — TCS, Infosys, Wipro recruiting &nbsp;|&nbsp;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW CARDS -->
+  <div class="home-previews">
+    <div class="container" style="margin-bottom:40px">
+      <div class="sec-tag">Discover ESEC</div>
+      <div class="sec-line"></div>
+      <h2 class="sec-title">Everything You Need to <span class="accent">Know</span></h2>
+    </div>
+    <div class="preview-grid">
+      <div class="prev-card reveal d1" onclick="showPage('introduction')">
+        <div class="prev-icon">🏛️</div>
+        <div class="prev-title">College Introduction</div>
+        <p class="prev-desc">Learn about our rich 25-year history, inspiring vision, and the mission that drives everything we do at ESEC.</p>
+        <button class="prev-link">Read Introduction →</button>
+      </div>
+      <div class="prev-card reveal d2" onclick="showPage('departments')">
+        <div class="prev-icon">🔬</div>
+        <div class="prev-title">Departments</div>
+        <p class="prev-desc">Explore our five world-class engineering departments, each with specialised labs and industry-aligned curriculum.</p>
+        <button class="prev-link">View Departments →</button>
+      </div>
+      <div class="prev-card reveal d3" onclick="showPage('programs')">
+        <div class="prev-icon">🎓</div>
+        <div class="prev-title">Academic Programs</div>
+        <p class="prev-desc">From B.E / B.Tech to Ph.D — discover the comprehensive academic pathways we offer for every stage of learning.</p>
+        <button class="prev-link">View Programs →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="f-brand">
+        <div class="fl">
+          <div class="f-icon">ES</div>
+          <div class="f-name">Erode Sengunthar Engineering College<small>Autonomous · NAAC Accredited</small></div>
+        </div>
+        <p class="f-desc">Shaping the engineers of tomorrow through quality education, innovation, and ethical values. A proud institution of the Sengunthar Mahajana Sangam since 1998.</p>
+        <div class="f-loc"><span>📍</span><span>Perundurai Road, Thudupathi,<br>Erode – 638 057, Tamil Nadu, India</span></div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><button onclick="showPage('home')">Home</button></li>
+          <li><button onclick="showPage('introduction')">Introduction</button></li>
+          <li><button onclick="showPage('departments')">Departments</button></li>
+          <li><button onclick="showPage('programs')">Programs</button></li>
+          <li><button onclick="showPage('contact')">Contact</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul>
+          <li><button>📞 04294 – 226500</button></li>
+          <li><button>✉️ esec@esec.ac.in</button></li>
+          <li><button>🌐 www.esec.ac.in</button></li>
+          <li><button>⏰ Mon–Sat : 9AM – 5PM</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <p>© 2025 <strong>Erode Sengunthar Engineering College</strong>. All Rights Reserved.</p>
+      <p style="color:rgba(184,137,42,.5);font-size:.75rem;letter-spacing:.1em">ESEC · EST. 1998</p>
+      <p>Designed with ♥ for Excellence in Education</p>
+    </div>
+  </footer>
+
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║       PAGE : INTRODUCTION           ║
+     ╚══════════════════════════════════════╝ -->
+<div class="pg" id="page-introduction">
+  <div class="back-bar"><button class="back-btn" onclick="showPage('home')"><span class="arrow">←</span> Back to Home</button></div>
+
+  <div class="pg-hero" style="margin:16px 5% 0;border-radius:20px;">
+    <div class="pg-hero-tag">About ESEC</div>
+    <h1 class="pg-hero-title">College <span>Introduction</span></h1>
+    <p class="pg-hero-desc">Discover the story, values, and vision behind one of Tamil Nadu's most respected engineering institutions.</p>
+  </div>
+
+  <div class="intro-body">
+    <div class="intro-full reveal">
+      <div class="history-card">
+        <div class="history-num">
+          1998
+          <span>Est. Year</span>
+        </div>
+        <div class="history-text">
+          <h3>Our History</h3>
+          <p>Erode Sengunthar Engineering College was founded in 1998 by the Sengunthar Mahajana Sangam — a philanthropic organisation with over a century of legacy in serving the educational needs of the community. The college was established with a noble vision to provide quality technical education to aspiring engineers from Erode and surrounding districts.</p>
+          <p>Starting with just three departments and a handful of dedicated faculty members, ESEC has grown into a fully autonomous institution offering 15+ engineering programmes. Over the past 25 years, we have produced thousands of graduates who are today leading companies, driving research, and serving society across India and the world.</p>
+          <p>Affiliated to Anna University and accredited by NAAC, our institution has earned a reputation for academic rigour, infrastructural excellence, and unwavering commitment to student development.</p>
+          <div class="badges">
+            <div class="badge"><span>🏛️</span> Anna University Affiliated</div>
+            <div class="badge"><span>✅</span> NAAC Accredited</div>
+            <div class="badge"><span>⚙️</span> NBA Approved Depts</div>
+            <div class="badge"><span>🏆</span> AICTE Approved</div>
+            <div class="badge"><span>🔬</span> Autonomous Institution</div>
+            <div class="badge"><span>💡</span> DST Funded Research</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro-layout" style="margin-top:36px">
+      <div class="intro-panel card reveal d1">
+        <div class="icon-wrap">🔭</div>
+        <h3>Our Vision</h3>
+        <p>To be a globally recognised institution of engineering and technology, fostering innovation, research, and entrepreneurship that transforms society.</p>
+        <p>We aspire to nurture graduates who are not only technically proficient but also ethically grounded and socially responsible — equipped to address the complex challenges of a rapidly evolving world with creativity, resilience, and purpose-driven leadership.</p>
+      </div>
+      <div class="intro-panel card reveal d2">
+        <div class="icon-wrap">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To provide outcome-based technical education that equips students with analytical thinking, practical skills, and professional ethics in a dynamic learning environment.</p>
+        <p>We are committed to nurturing talent through deep industry collaboration, state-of-the-art infrastructure, and research-driven teaching — empowering every student to become an innovator, leader, and meaningful contributor to the nation and to humanity.</p>
+      </div>
+    </div>
+
+    <div style="max-width:1200px;margin:36px auto 0">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--blue);margin-bottom:24px">Core Values</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" id="values-grid">
+        <div class="card reveal d1" style="text-align:center;padding:28px 22px">
+          <div style="font-size:2rem;margin-bottom:12px">🌟</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:8px">Excellence</div>
+          <p style="font-size:.85rem;line-height:1.7;color:var(--sub)">Striving for the highest standards in every academic and co-curricular endeavour.</p>
+        </div>
+        <div class="card reveal d2" style="text-align:center;padding:28px 22px">
+          <div style="font-size:2rem;margin-bottom:12px">💡</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:8px">Innovation</div>
+          <p style="font-size:.85rem;line-height:1.7;color:var(--sub)">Encouraging creative thinking, research, and entrepreneurial problem-solving.</p>
+        </div>
+        <div class="card reveal d3" style="text-align:center;padding:28px 22px">
+          <div style="font-size:2rem;margin-bottom:12px">🤝</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:8px">Integrity</div>
+          <p style="font-size:.85rem;line-height:1.7;color:var(--sub)">Upholding ethics, transparency, and professionalism in all actions.</p>
+        </div>
+        <div class="card reveal d4" style="text-align:center;padding:28px 22px">
+          <div style="font-size:2rem;margin-bottom:12px">🌱</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:8px">Sustainability</div>
+          <p style="font-size:.85rem;line-height:1.7;color:var(--sub)">Integrating green practices and social responsibility into campus life.</p>
+        </div>
+        <div class="card reveal d5" style="text-align:center;padding:28px 22px">
+          <div style="font-size:2rem;margin-bottom:12px">🌍</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:8px">Inclusivity</div>
+          <p style="font-size:.85rem;line-height:1.7;color:var(--sub)">Creating an equal, diverse, and welcoming environment for all students.</p>
+        </div>
+        <div class="card reveal d1" style="text-align:center;padding:28px 22px">
+          <div style="font-size:2rem;margin-bottom:12px">🔗</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:8px">Industry Connect</div>
+          <p style="font-size:.85rem;line-height:1.7;color:var(--sub)">Bridging academia and industry through 50+ active MoUs and partnerships.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="f-brand"><div class="fl"><div class="f-icon">ES</div><div class="f-name">Erode Sengunthar Engineering College<small>Autonomous · NAAC Accredited</small></div></div><p class="f-desc">Shaping the engineers of tomorrow through quality education, innovation, and ethical values since 1998.</p><div class="f-loc"><span>📍</span><span>Perundurai Road, Thudupathi, Erode – 638 057, Tamil Nadu</span></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><button onclick="showPage('home')">Home</button></li><li><button onclick="showPage('departments')">Departments</button></li><li><button onclick="showPage('programs')">Programs</button></li><li><button onclick="showPage('contact')">Contact</button></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><button>📞 04294 – 226500</button></li><li><button>✉️ esec@esec.ac.in</button></li><li><button>🌐 www.esec.ac.in</button></li></ul></div>
+    </div>
+    <div class="f-bottom"><p>© 2025 <strong>Erode Sengunthar Engineering College</strong>. All Rights Reserved.</p><p style="color:rgba(184,137,42,.5);font-size:.75rem">ESEC · EST. 1998</p></div>
+  </footer>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║       PAGE : DEPARTMENTS            ║
+     ╚══════════════════════════════════════╝ -->
+<div class="pg" id="page-departments">
+  <div class="back-bar"><button class="back-btn" onclick="showPage('home')"><span class="arrow">←</span> Back to Home</button></div>
+
+  <div class="pg-hero" style="margin:16px 5% 0;border-radius:20px;">
+    <div class="pg-hero-tag">Academic Departments</div>
+    <h1 class="pg-hero-title">Our <span>Departments</span></h1>
+    <p class="pg-hero-desc">Five world-class engineering departments with cutting-edge labs, dedicated faculty, and strong industry partnerships.</p>
+  </div>
+
+  <div class="dept-body">
+    <div class="dept-grid">
+      <div class="dept-card c1 reveal d1">
+        <div class="dept-num">01</div>
+        <div class="dept-icon">💻</div>
+        <div class="dept-abbr">CSE</div>
+        <div class="dept-name">Computer Science &amp; Engineering</div>
+        <p class="dept-desc">Explore algorithms, artificial intelligence, machine learning, cybersecurity, cloud computing, and full-stack development. Our state-of-the-art computing labs and industry-aligned curriculum prepare graduates for global tech careers.</p>
+        <div class="dept-tags">
+          <span class="dept-tag">AI &amp; ML</span>
+          <span class="dept-tag">Cybersecurity</span>
+          <span class="dept-tag">Cloud</span>
+          <span class="dept-tag">Web Dev</span>
+        </div>
+        <button class="dept-link" onclick="showPage('programs')">View Programs →</button>
+      </div>
+
+      <div class="dept-card c2 reveal d2">
+        <div class="dept-num">02</div>
+        <div class="dept-icon">⚙️</div>
+        <div class="dept-abbr">MECH</div>
+        <div class="dept-name">Mechanical Engineering</div>
+        <p class="dept-desc">From engineering design and thermodynamics to robotics, CAD/CAM, and advanced manufacturing, our mechanical programme blends classical fundamentals with cutting-edge technology and hands-on project experience.</p>
+        <div class="dept-tags">
+          <span class="dept-tag">CAD/CAM</span>
+          <span class="dept-tag">Robotics</span>
+          <span class="dept-tag">Thermal</span>
+          <span class="dept-tag">Manufacturing</span>
+        </div>
+        <button class="dept-link" onclick="showPage('programs')">View Programs →</button>
+      </div>
+
+      <div class="dept-card c3 reveal d3">
+        <div class="dept-num">03</div>
+        <div class="dept-icon">⚡</div>
+        <div class="dept-abbr">EEE</div>
+        <div class="dept-name">Electrical &amp; Electronics Engineering</div>
+        <p class="dept-desc">Power systems, renewable energy, smart grids, and control systems — our graduates drive India's energy sector with deep expertise in both traditional and emerging electrical technologies and smart infrastructure.</p>
+        <div class="dept-tags">
+          <span class="dept-tag">Power Systems</span>
+          <span class="dept-tag">Smart Grid</span>
+          <span class="dept-tag">Renewables</span>
+          <span class="dept-tag">Control</span>
+        </div>
+        <button class="dept-link" onclick="showPage('programs')">View Programs →</button>
+      </div>
+
+      <div class="dept-card c4 reveal d4">
+        <div class="dept-num">04</div>
+        <div class="dept-icon">📡</div>
+        <div class="dept-abbr">ECE</div>
+        <div class="dept-name">Electronics &amp; Communication Engineering</div>
+        <p class="dept-desc">VLSI design, embedded systems, IoT, signal processing, and wireless communications. ECE students work on next-generation communication infrastructure and cutting-edge semiconductor technology and design.</p>
+        <div class="dept-tags">
+          <span class="dept-tag">VLSI</span>
+          <span class="dept-tag">IoT</span>
+          <span class="dept-tag">Embedded</span>
+          <span class="dept-tag">5G / Wireless</span>
+        </div>
+        <button class="dept-link" onclick="showPage('programs')">View Programs →</button>
+      </div>
+
+      <div class="dept-card c5 reveal d5">
+        <div class="dept-num">05</div>
+        <div class="dept-icon">🏗️</div>
+        <div class="dept-abbr">CIVIL</div>
+        <div class="dept-name">Civil Engineering</div>
+        <p class="dept-desc">Structural design, environmental engineering, transportation planning, and smart city infrastructure. Our civil engineers build sustainable, resilient cities using the latest BIM, GIS, and green construction technologies.</p>
+        <div class="dept-tags">
+          <span class="dept-tag">Structural</span>
+          <span class="dept-tag">BIM</span>
+          <span class="dept-tag">GIS</span>
+          <span class="dept-tag">Green Infra</span>
+        </div>
+        <button class="dept-link" onclick="showPage('programs')">View Programs →</button>
+      </div>
+
+      <div class="dept-card reveal d1" style="background:linear-gradient(145deg,#f0f6ff,#eef1fb);border-color:rgba(26,58,110,.2)">
+        <div class="dept-num" style="color:rgba(26,58,110,.08)">★</div>
+        <div class="dept-icon">🌟</div>
+        <div class="dept-abbr" style="color:var(--blue)">Why ESEC</div>
+        <div class="dept-name">Campus Highlights</div>
+        <p class="dept-desc">NBA Accredited departments · 50+ Industry MoUs · Fully equipped research labs · DST &amp; AICTE-funded projects · 100% placement assistance · Active alumni across 20+ countries.</p>
+        <div class="dept-tags">
+          <span class="dept-tag">NBA Accredited</span>
+          <span class="dept-tag">50+ MoUs</span>
+          <span class="dept-tag">100% Placement</span>
+        </div>
+        <button class="dept-link" onclick="showPage('contact')" style="color:var(--blue)">Enquire Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="f-brand"><div class="fl"><div class="f-icon">ES</div><div class="f-name">Erode Sengunthar Engineering College<small>Autonomous · NAAC Accredited</small></div></div><p class="f-desc">Shaping the engineers of tomorrow through quality education, innovation, and ethical values since 1998.</p><div class="f-loc"><span>📍</span><span>Perundurai Road, Thudupathi, Erode – 638 057, Tamil Nadu</span></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><button onclick="showPage('home')">Home</button></li><li><button onclick="showPage('introduction')">Introduction</button></li><li><button onclick="showPage('programs')">Programs</button></li><li><button onclick="showPage('contact')">Contact</button></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><button>📞 04294 – 226500</button></li><li><button>✉️ esec@esec.ac.in</button></li><li><button>🌐 www.esec.ac.in</button></li></ul></div>
+    </div>
+    <div class="f-bottom"><p>© 2025 <strong>Erode Sengunthar Engineering College</strong>. All Rights Reserved.</p><p style="color:rgba(184,137,42,.5);font-size:.75rem">ESEC · EST. 1998</p></div>
+  </footer>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║        PAGE : PROGRAMS              ║
+     ╚══════════════════════════════════════╝ -->
+<div class="pg" id="page-programs">
+  <div class="back-bar"><button class="back-btn" onclick="showPage('home')"><span class="arrow">←</span> Back to Home</button></div>
+
+  <div class="pg-hero" style="margin:16px 5% 0;border-radius:20px;">
+    <div class="pg-hero-tag">Academic Programs</div>
+    <h1 class="pg-hero-title">Programs <span>Offered</span></h1>
+    <p class="pg-hero-desc">Comprehensive academic pathways from undergraduate to doctoral level, designed to nurture the next generation of engineering leaders.</p>
+  </div>
+
+  <div class="prog-body">
+    <div class="prog-grid">
+      <div class="prog-card reveal d1">
+        <div class="prog-badge">B.E / B.Tech</div>
+        <div class="prog-title">Undergraduate Programs</div>
+        <p class="prog-desc">A rigorous 4-year programme providing strong fundamentals in engineering sciences and domain skills. Students engage in live projects, internships, and industry collaboration from semester 3, emerging as job-ready engineers.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">4 Years</span>
+          <span class="prog-tag">Anna University</span>
+          <span class="prog-tag">AICTE Approved</span>
+        </div>
+        <button class="btn-primary" style="font-size:.74rem;padding:10px 22px" onclick="document.getElementById('ug-courses').scrollIntoView({behavior:'smooth'})">View UG Courses</button>
+      </div>
+
+      <div class="prog-card reveal d2">
+        <div class="prog-badge">M.E / M.Tech</div>
+        <div class="prog-title">Postgraduate Programs</div>
+        <p class="prog-desc">An intensive 2-year master's programme focused on advanced specialisation, research methodology, and cutting-edge innovation. PG scholars contribute to funded research and publish in reputed journals.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">2 Years</span>
+          <span class="prog-tag">Specialisations</span>
+          <span class="prog-tag">Research Focus</span>
+        </div>
+        <button class="btn-primary" style="font-size:.74rem;padding:10px 22px" onclick="document.getElementById('pg-courses').scrollIntoView({behavior:'smooth'})">View PG Courses</button>
+      </div>
+
+      <div class="prog-card reveal d3">
+        <div class="prog-badge">Ph.D</div>
+        <div class="prog-title">Research Programs</div>
+        <p class="prog-desc">A doctoral programme for scholars passionate about advancing knowledge. Conducted under expert supervisors with access to research labs, DST &amp; AICTE-funded projects, and global academic collaborations.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">Full-Time</span>
+          <span class="prog-tag">Part-Time</span>
+          <span class="prog-tag">Funded Projects</span>
+        </div>
+        <button class="btn-primary" style="font-size:.74rem;padding:10px 22px" onclick="document.getElementById('phd-courses').scrollIntoView({behavior:'smooth'})">View PhD Info</button>
+      </div>
+    </div>
+
+    <div class="course-section reveal" id="ug-courses" style="margin-bottom:48px">
+      <h3>Undergraduate Courses (B.E / B.Tech)</h3>
+      <table class="course-table">
+        <thead><tr><th>#</th><th>Course</th><th>Department</th><th>Duration</th><th>Intake</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>B.E Computer Science &amp; Engineering</td><td>CSE</td><td>4 Years</td><td>120</td></tr>
+          <tr><td>2</td><td>B.E Mechanical Engineering</td><td>MECH</td><td>4 Years</td><td>60</td></tr>
+          <tr><td>3</td><td>B.E Electrical &amp; Electronics Engineering</td><td>EEE</td><td>4 Years</td><td>60</td></tr>
+          <tr><td>4</td><td>B.E Electronics &amp; Communication Engineering</td><td>ECE</td><td>4 Years</td><td>60</td></tr>
+          <tr><td>5</td><td>B.E Civil Engineering</td><td>CIVIL</td><td>4 Years</td><td>60</td></tr>
+          <tr><td>6</td><td>B.Tech Information Technology</td><td>IT</td><td>4 Years</td><td>60</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="course-section reveal" id="pg-courses" style="margin-bottom:48px">
+      <h3>Postgraduate Courses (M.E / M.Tech)</h3>
+      <table class="course-table">
+        <thead><tr><th>#</th><th>Course</th><th>Specialisation</th><th>Duration</th><th>Intake</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>M.E Computer Science &amp; Engineering</td><td>Data Science &amp; AI</td><td>2 Years</td><td>18</td></tr>
+          <tr><td>2</td><td>M.E Engineering Design</td><td>Mechanical Design</td><td>2 Years</td><td>18</td></tr>
+          <tr><td>3</td><td>M.E Power Systems Engineering</td><td>Smart Grid</td><td>2 Years</td><td>18</td></tr>
+          <tr><td>4</td><td>M.E VLSI Design</td><td>Embedded Systems</td><td>2 Years</td><td>18</td></tr>
+          <tr><td>5</td><td>M.E Structural Engineering</td><td>Civil Structures</td><td>2 Years</td><td>18</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="course-section reveal" id="phd-courses">
+      <h3>Research Programmes (Ph.D)</h3>
+      <table class="course-table">
+        <thead><tr><th>#</th><th>Department</th><th>Mode</th><th>Duration</th><th>Eligibility</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Computer Science &amp; Engineering</td><td>Full-Time / Part-Time</td><td>3–5 Years</td><td>M.E / M.Tech / M.S</td></tr>
+          <tr><td>2</td><td>Mechanical Engineering</td><td>Full-Time / Part-Time</td><td>3–5 Years</td><td>M.E / M.Tech</td></tr>
+          <tr><td>3</td><td>Electrical &amp; Electronics Engineering</td><td>Full-Time / Part-Time</td><td>3–5 Years</td><td>M.E / M.Tech</td></tr>
+          <tr><td>4</td><td>Electronics &amp; Communication Engineering</td><td>Full-Time / Part-Time</td><td>3–5 Years</td><td>M.E / M.Tech</td></tr>
+          <tr><td>5</td><td>Civil Engineering</td><td>Full-Time / Part-Time</td><td>3–5 Years</td><td>M.E / M.Tech</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="f-brand"><div class="fl"><div class="f-icon">ES</div><div class="f-name">Erode Sengunthar Engineering College<small>Autonomous · NAAC Accredited</small></div></div><p class="f-desc">Shaping the engineers of tomorrow through quality education, innovation, and ethical values since 1998.</p><div class="f-loc"><span>📍</span><span>Perundurai Road, Thudupathi, Erode – 638 057, Tamil Nadu</span></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><button onclick="showPage('home')">Home</button></li><li><button onclick="showPage('introduction')">Introduction</button></li><li><button onclick="showPage('departments')">Departments</button></li><li><button onclick="showPage('contact')">Contact</button></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><button>📞 04294 – 226500</button></li><li><button>✉️ esec@esec.ac.in</button></li><li><button>🌐 www.esec.ac.in</button></li></ul></div>
+    </div>
+    <div class="f-bottom"><p>© 2025 <strong>Erode Sengunthar Engineering College</strong>. All Rights Reserved.</p><p style="color:rgba(184,137,42,.5);font-size:.75rem">ESEC · EST. 1998</p></div>
+  </footer>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║        PAGE : CONTACT               ║
+     ╚══════════════════════════════════════╝ -->
+<div class="pg" id="page-contact">
+  <div class="back-bar"><button class="back-btn" onclick="showPage('home')"><span class="arrow">←</span> Back to Home</button></div>
+
+  <div class="pg-hero" style="margin:16px 5% 0;border-radius:20px;">
+    <div class="pg-hero-tag">Get in Touch</div>
+    <h1 class="pg-hero-title">Contact <span>Us</span></h1>
+    <p class="pg-hero-desc">We'd love to hear from you. Reach out for admissions, enquiries, or campus visits — we're here to help.</p>
+  </div>
+
+  <div class="contact-body">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="cinfo-card reveal d1">
+          <div class="cinfo-icon">📍</div>
+          <div class="cinfo-content">
+            <h4>Address</h4>
+            <p>Erode Sengunthar Engineering College<br>Perundurai Road, Thudupathi<br>Erode – 638 057, Tamil Nadu, India</p>
+          </div>
+        </div>
+        <div class="cinfo-card reveal d2">
+          <div class="cinfo-icon">📞</div>
+          <div class="cinfo-content">
+            <h4>Phone</h4>
+            <p>Principal Office: 04294 – 226500<br>Admissions: 04294 – 226501<br>Placement Cell: 04294 – 226502</p>
+          </div>
+        </div>
+        <div class="cinfo-card reveal d3">
+          <div class="cinfo-icon">✉️</div>
+          <div class="cinfo-content">
+            <h4>Email</h4>
+            <p>General: esec@esec.ac.in<br>Admissions: admissions@esec.ac.in<br>Placements: placement@esec.ac.in</p>
+          </div>
+        </div>
+        <div class="cinfo-card reveal d4">
+          <div class="cinfo-icon">⏰</div>
+          <div class="cinfo-content">
+            <h4>Office Hours</h4>
+            <p>Monday – Friday: 9:00 AM – 5:00 PM<br>Saturday: 9:00 AM – 1:00 PM<br>Sunday: Closed</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="map-box reveal d2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3912.1!2d77.6940!3d11.3495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba96f5fa2d9d7cd%3A0xb80d8dfcdfcb8c2f!2sErode%20Sengunthar%20Engineering%20College!5e0!3m2!1sen!2sin!4v1"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="ESEC Location Map">
+          </iframe>
+        </div>
+        <div style="margin-top:20px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)" class="reveal d3">
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--blue);margin-bottom:14px">🚗 How to Reach Us</h4>
+          <p style="font-size:.85rem;line-height:1.75;color:var(--sub)"><strong>From Erode Bus Stand:</strong> 12 km via Perundurai Road (Auto / Bus available)<br><strong>Nearest Railway:</strong> Erode Junction — 14 km<br><strong>Nearest Airport:</strong> Coimbatore International — 55 km</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal" style="margin-top:48px">
+      <h3>Send us a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>Enquiry Type</label>
+          <select>
+            <option>Admissions 2025-26</option>
+            <option>Academic Information</option>
+            <option>Placement</option>
+            <option>Research / PhD</option>
+            <option>Campus Visit</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group form-full">
+          <label>Message</label>
+          <textarea placeholder="Write your message here..."></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button class="btn-primary" onclick="submitForm()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="f-brand"><div class="fl"><div class="f-icon">ES</div><div class="f-name">Erode Sengunthar Engineering College<small>Autonomous · NAAC Accredited</small></div></div><p class="f-desc">Shaping the engineers of tomorrow through quality education, innovation, and ethical values since 1998.</p><div class="f-loc"><span>📍</span><span>Perundurai Road, Thudupathi, Erode – 638 057, Tamil Nadu</span></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><button onclick="showPage('home')">Home</button></li><li><button onclick="showPage('introduction')">Introduction</button></li><li><button onclick="showPage('departments')">Departments</button></li><li><button onclick="showPage('programs')">Programs</button></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><button>📞 04294 – 226500</button></li><li><button>✉️ esec@esec.ac.in</button></li><li><button>🌐 www.esec.ac.in</button></li></ul></div>
+    </div>
+    <div class="f-bottom"><p>© 2025 <strong>Erode Sengunthar Engineering College</strong>. All Rights Reserved.</p><p style="color:rgba(184,137,42,.5);font-size:.75rem">ESEC · EST. 1998</p></div>
+  </footer>
+</div>
+
+
+<!-- ════════════════════ JS ════════════════════ -->
+<script>
+/* ── PAGE ROUTER ── */
+function showPage(name) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + name);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  const nb = document.getElementById('nl-' + name);
+  if (nb) nb.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(triggerReveal, 100);
+}
+
+/* ── HAMBURGER ── */
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mobMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+});
+function closeMob() {
+  ham.classList.remove('open');
+  mob.classList.remove('open');
+}
+
+/* ── SCROLL REVEAL ── */
+function triggerReveal() {
+  const reveals = document.querySelectorAll('.pg.active .reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => { el.classList.remove('visible'); io.observe(el); });
+}
+triggerReveal();
+
+/* ── NAV SCROLL EFFECT ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.boxShadow =
+    scrollY > 40 ? '0 4px 32px rgba(26,58,110,0.13)' : '0 2px 20px rgba(26,58,110,0.07)';
+}, { passive: true });
+
+/* ── CONTACT FORM SUBMIT ── */
+function submitForm() {
+  const btn = document.querySelector('.form-submit .btn-primary');
+  btn.textContent = '✅ Message Sent!';
+  btn.style.background = 'linear-gradient(135deg,#059669,#10b981)';
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+  }, 3000);
+}
+
+/* ── VALUES GRID RESPONSIVE ── */
+function fixValuesGrid() {
+  const g = document.getElementById('values-grid');
+  if (!g) return;
+  g.style.gridTemplateColumns = window.innerWidth < 600 ? '1fr' : window.innerWidth < 900 ? '1fr 1fr' : 'repeat(3,1fr)';
+}
+window.addEventListener('resize', fixValuesGrid);
+fixValuesGrid();
+</script>
+</body>
+</html>
